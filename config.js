@@ -1,9 +1,9 @@
 // 1) cole os dados do seu Firebase
 const firebaseConfig = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyBCK4i6-Jb5gvdEBq4EaQuWH59aYmLKUPE",
+  authDomain: "my-way-95716.firebaseapp.com",
+  projectId: "my-way-95716",
+  appId: "1:442172548576:web:22a2711f2083d4995cf785"
 };
 // 2) nomes das imagens como aparecem no GitHub
 const IMG = { intro: "intro.png", marca: "marca.png", fundo: "fundo.jpg" };
