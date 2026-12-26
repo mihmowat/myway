@@ -74,9 +74,9 @@ nav button{min-width:0;font-size:11px!important}
 .niver{text-align:center}.niver textarea{margin-top:10px}.cf{position:fixed;top:-12px;width:8px;height:14px;z-index:30;pointer-events:none;animation:cai linear forwards}@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
 .c.br,.sg .c{background:#fff;color:#14000a;border:2px solid #ff1f34;box-shadow:0 0 14px #ff1f3466}.br small,.sg small{color:#555}
 .br .vt button{background:#eee;color:#14000a;box-shadow:none}.br .vt button.on,.sg .vt button.on{background:#c4001a;color:#fff}.sg .vt button{background:#eee;color:#14000a}.sg .x{color:#c4001a}.br .vt{margin:8px 0}
-#intro #il{clip-path:inset(-25% -25% 21.5% -25%);margin-bottom:calc(min(72vw,300px) * -.24)}
+#lw{filter:drop-shadow(0 0 28px #ff1f34);margin-bottom:calc(min(72vw,300px) * -.24)}#intro #il{display:block;filter:none;clip-path:inset(0 0 21.5% 0)}
 </style>
-<div id="intro"><img id="il" alt="Logo My Way"><h1>My Way</h1><h3>Dance Group</h3><p>Ensaios, metas e conquistas</p></div>
+<div id="intro"><div id="lw"><img id="il" alt="Logo My Way"></div><h1>My Way</h1><h3>Dance Group</h3><p>Ensaios, metas e conquistas</p></div>
 <main id="app">Carregando…</main><nav id="nav"></nav><div id="modal" hidden></div>
 <script>
 const MARCA=IMG.marca,LOGO=IMG.intro,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
