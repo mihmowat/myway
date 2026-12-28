@@ -123,6 +123,14 @@ body::before{background:radial-gradient(circle at 100% 0,#ffffff55,transparent 2
 .cal span.en{background:#ffffff30;box-shadow:none}.cal span.ev{background:linear-gradient(160deg,#8c0a1f,#52000d);box-shadow:none}.cal span.so{background:none;box-shadow:inset 0 0 0 1.5px #f1e4e688}.cal span.fe{background:#ff8a9433;color:#ffc2c8}.cal span.fr{outline:1.5px solid #ff8a9499;outline-offset:-1.5px}.cal span.hj{border:2px solid #fff}
 .cal b i{box-shadow:none}
 .lg{color:#cfc4c7}.lg .en{background:#ffffff33}.lg .ev{background:#8c0a1f;border:0}.lg .so{background:none;border:1.5px solid #f1e4e688}.lg .fe{background:#ff8a9466}
+/* calendário neon */
+.cal span.en{background:#b14dff3d;box-shadow:inset 0 0 0 1.5px #b14dff,0 0 9px #b14dff88}
+.cal span.so{background:#19e3ff33;box-shadow:inset 0 0 0 1.5px #19e3ff,0 0 9px #19e3ff88}
+.cal span.ev{background:#ffb02040;box-shadow:inset 0 0 0 1.5px #ffb020,0 0 10px #ffb02099}
+.cal span.en.so{background:linear-gradient(135deg,#b14dff55,#19e3ff55)}
+.cal span.fe{background:linear-gradient(160deg,#ff4050,#e8001c);color:#fff;box-shadow:0 0 12px #ff1f34,0 0 22px #ff1f3499;outline:0}
+.cal b i{box-shadow:0 0 6px currentColor,0 0 0 1px #0006}
+.lg .en{background:#b14dff;box-shadow:0 0 7px #b14dff}.lg .ev{background:#ffb020;box-shadow:0 0 7px #ffb020}.lg .so{background:#19e3ff;border:0;box-shadow:0 0 7px #19e3ff}.lg .fe{background:#ff1f34;box-shadow:0 0 7px #ff1f34}
 </style>
 <div id="intro"><div id="lw"><img id="il" alt="Logo My Way"></div><h1>My Way</h1><h3>Dance Group</h3><p>Ensaios, metas e conquistas</p></div>
 <main id="app">Carregando…</main><nav id="nav"></nav><div id="modal" hidden></div>
@@ -219,8 +227,8 @@ return`<div class="c br"><b>Ensaio de ${esc(e.song)}</b><br>${w.slice(0,10)==dia
 /* ===== agenda, metas e troféus ===== */
 const collab=e=>e.collab?`<small style="display:block;color:#ff8a94">🤝 Collab com ${esc(e.collab)}</small>`:'';
 const rehsOf=e=>(e.rehs||[e.reh]).filter(Boolean).sort();
-const VERDE='#c4001a',VERM='#8e8a93',OURO='#f1e4e6';
-const CORES=['#ffffff','#ffc86b','#ff6f7d','#9fd4ff','#c9a8ff','#a5e6c3','#ffab85','#ffb8d2'];
+const VERDE='#ffb020',VERM='#b14dff',OURO='#19e3ff';
+const CORES=['#39ff88','#ffe600','#ff3df2','#ffffff','#4d7cff','#ff7a00','#b6ff00','#00ffd0'];
 const corMusica=n=>{const l=[...new Set(all('events').filter(e=>!social(e)).sort((a,b)=>a.id.localeCompare(b.id)).map(e=>e.song.trim().toLowerCase()))];return CORES[Math.max(0,l.indexOf(n.trim().toLowerCase()))%CORES.length]};
 /* feriados nacionais, do Amazonas e de Manaus */
 function feriados(y){const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114,pascoa=new Date(y,Math.floor(n/31)-1,n%31+1,12),rel=d=>{const x=new Date(pascoa);x.setDate(x.getDate()+d);return x.toLocaleDateString('sv').slice(5)};
@@ -241,7 +249,7 @@ const proximos=()=>all('events').filter(e=>!e.done).map(e=>entradas(e).sort((a,b
 function dia(k){const l=all('events').flatMap(entradas).filter(x=>x.w.startsWith(k)).sort((a,b)=>a.w.localeCompare(b.w));const f=feriados(+k.slice(0,4))[k.slice(5)],n=niverDia(k);modal(`<h2>${k.slice(8)}/${k.slice(5,7)}</h2>${f?`<p>🔴 Feriado: ${f}</p>`:''}${n.map(m=>`<p>🎂 Aniversário de ${esc(m.nick)}</p>`).join('')}${l.map(card).join('')||'<p>Nada marcado neste dia.</p>'}`)}
 function agenda(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+mv,1),ym=d.toLocaleDateString('sv').slice(0,7),list=all('events').flatMap(entradas).filter(x=>x.w.startsWith(ym)).sort((a,b)=>a.w.localeCompare(b.w));
 let h=head('Programação','Agenda')+tabs(['Calendário','Cronograma'],ag,'ag')+`<div class="c"><div class="mes"><button onclick="mv--;draw()">‹</button>${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}<button onclick="mv++;draw()">›</button></div><p>${list.length} atividades no mês</p>`;
-if(ag=='Calendário'){const fer=feriados(d.getFullYear()),musicasMes={},datas=[];h+='<div class="cal">'+[...'DSTQQSS'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(d.getDay());for(let i=1,t=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();i<=t;i++){const k=ym+'-'+String(i).padStart(2,'0'),x=list.filter(x=>x.w.startsWith(k)),f=fer[k.slice(5)],n=niverDia(k),cls=[k==today()?'hj':'',x.some(x=>x.c==VERDE)?'ev':x.some(x=>x.c==OURO)?'so':x.length?'en':f?'fe':'',f?'fr':''].join(' '),cores={};x.filter(x=>!social(x.e)).forEach(x=>{const c=corMusica(x.e.song);cores[c]=1;musicasMes[x.e.song]=c});if(f)datas.push(`${i}: ${f}`);if(n.length)datas.push(`${i}: 🎂 ${n.map(m=>esc(m.nick)).join(', ')}`);h+=`<span class="${cls}" onclick="dia('${k}')">${n.length?'<em>🎂</em>':''}${i}<b>${Object.keys(cores).map(c=>`<i style="background:${c}"></i>`).join('')}</b></span>`}h+=`</div><p class="lg"><span><i class="en"></i>Ensaio</span><span><i class="ev"></i>Evento, gravação ou competição</span><span><i class="so"></i>Reunião ou confraternização</span><span><i class="fe"></i>Feriado</span><span>🎂 Aniversário</span></p>`+(Object.keys(musicasMes).length?'<p class="lg">'+Object.entries(musicasMes).map(([n,c])=>`<span><i style="background:${c};border-radius:50%"></i>${esc(n)}</span>`).join('')+'</p>':'')+(datas.length?`<p><small>${datas.join('<br>')}</small></p>`:'')}
+if(ag=='Calendário'){const fer=feriados(d.getFullYear()),musicasMes={},datas=[];h+='<div class="cal">'+[...'DSTQQSS'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(d.getDay());for(let i=1,t=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();i<=t;i++){const k=ym+'-'+String(i).padStart(2,'0'),x=list.filter(x=>x.w.startsWith(k)),f=fer[k.slice(5)],n=niverDia(k),cls=[k==today()?'hj':'',x.some(x=>x.c==VERM)?'en':'',x.some(x=>x.c==VERDE)?'ev':'',x.some(x=>x.c==OURO)?'so':'',f?'fe':''].join(' '),cores={};x.filter(x=>!social(x.e)).forEach(x=>{const c=corMusica(x.e.song);cores[c]=1;musicasMes[x.e.song]=c});if(f)datas.push(`${i}: ${f}`);if(n.length)datas.push(`${i}: 🎂 ${n.map(m=>esc(m.nick)).join(', ')}`);h+=`<span class="${cls}" onclick="dia('${k}')">${n.length?'<em>🎂</em>':''}${i}<b>${Object.keys(cores).map(c=>`<i style="background:${c};color:${c}"></i>`).join('')}</b></span>`}h+=`</div><p class="lg"><span><i class="en"></i>Ensaio</span><span><i class="ev"></i>Evento, gravação ou competição</span><span><i class="so"></i>Reunião ou confraternização</span><span><i class="fe"></i>Feriado</span><span>🎂 Aniversário</span></p>`+(Object.keys(musicasMes).length?'<p class="lg">'+Object.entries(musicasMes).map(([n,c])=>`<span><i style="background:${c};border-radius:50%"></i>${esc(n)}</span>`).join('')+'</p>':'')+(datas.length?`<p><small>${datas.join('<br>')}</small></p>`:'')}
 return h+'</div><h2>Próximos</h2>'+(proximos().map(card).join('')||'<div class="c">Nada marcado.</div>')+'<button class="add" onclick="eventForm()">+ Adicionar atividade</button>'}
 /* metas */
 let sel='';
