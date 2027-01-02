@@ -479,4 +479,7 @@ const EXTRAS=['queri','cobrancas','pagos','resp','notas','online'];
 function ouvir(k,ref){ref.onSnapshot(q=>{D[k]=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));if($('#nav').innerHTML&&$('#modal').hidden&&D.members[me])draw()},()=>{})}
 function extras(){const chefe=ed||(D.roles[me]?.r||'Integrante')!='Integrante';ouvir('queri',db.collection('queri'));ouvir('cobrancas',db.collection('cobrancas'));ouvir('resp',db.collection('resp'));
 db.doc('roles/'+me).get().then(r=>{const a=ed||(r.exists&&r.data().r!='Integrante');ouvir('pagos',a?db.collection('pagos'):db.collection('pagos').where('u','==',me));if(a){ouvir('notas',db.collection('notas'));ouvir('online',db.collection('online'))}}).catch(()=>{});ping()}
-function ping(){if(db&&me&&!document.hidden)db.doc('online/'+
+function ping(){if(db&&me&&!document.hidden)db.doc('online/'+me).set({at:Date.now()}).catch(()=>{})}
+setInterval(ping,60000);document.addEventListener('visibilitychange',ping);
+setInterval(()=>me&&$('#modal').hidden&&D.members[me]&&draw(),60000);
+</script>
